@@ -32,13 +32,36 @@ details details[open] summary::before{content:"Show less"}
 details details .t{display:none}
 .more{margin:0;padding:0 .25rem 1rem 2.6rem;font-size:.95rem;color:var(--ink)}
 .src{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+
+.bar{margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.bar input{font:inherit;font-size:.9rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:9rem;max-width:100%}
+.leg,.cnt,.stat{color:var(--muted);font-size:.85rem;margin:.5rem 0 0}
+.how .steps{margin:0;padding:0 .5rem 1rem 3.2rem;font-size:.95rem}
+.how .steps li{margin-bottom:.4rem}
+.how .note{margin:0;padding:0 .5rem 1rem 2.6rem;font-size:.85rem;color:var(--muted)}
+.ctl{padding:.2rem .25rem 1rem 2.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem}
+.mk{font-size:.85rem;padding:.3rem .65rem}
+.mk.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.trial{margin-top:.75rem}
+.trial label{display:block;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.trial textarea{width:100%;font:inherit;font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.tag{font-size:.78rem;color:var(--accent);font-family:system-ui,sans-serif;text-align:right}
 </style>
 </head>
 <body>
 <main>
 <h1>Relationship principles</h1>
 <p class="sub">25 principles. Tap one for the key idea, then “Read more” for the detail.</p>
-<button id="toggle" type="button">Open all</button>
+<div class="bar"><button id="toggle" type="button">Open all</button><input id="name" type="text" placeholder="Your name" aria-label="Your name"><button id="copy" type="button">Copy my list</button><button id="clear" type="button">Clear my marks</button></div>
+<p class="leg">“Not in ours right now” means we don’t currently do or have this in our relationship.</p>
+<p class="cnt" id="cnt"></p><p class="stat" id="stat" role="status"></p>
+<details class="how"><summary><span class="t">How to use this</span></summary>
+<ol class="steps"><li>Read through on your own. Mark anything that strikes you as a good idea, strikes you as odd, or isn’t in your relationship right now.</li>
+<li>Ask your partner to do the same, on their own phone.</li>
+<li>Tap “Copy my list”, paste it into WhatsApp, and compare. Talk through the ones you each marked.</li>
+<li>For anything you decide to try, tap “Try this” and fill in how long you’ll try it, how you’ll remind each other kindly, and how you’ll decide whether it worked.</li></ol>
+<p class="note">Marks are saved in this browser, on this device only. Clearing browser data removes them, so copy your list when you’re done.</p></details>
 
 <h2>Core principles</h2>
 
@@ -149,8 +172,82 @@ details details .t{display:none}
 <p class="src">Summarised in my own words from Jake and Eva’s relationship principles. The numbering follows the original.</p>
 </main>
 <script>
-var b=document.getElementById('toggle'),d=document.querySelectorAll('details'),open=false;
-b.addEventListener('click',function(){open=!open;d.forEach(function(x){x.open=open});b.textContent=open?'Close all':'Open all'});
+(function(){
+var KEY='rp-v1',S={name:'',marks:{},trials:{}};
+try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);S.name=o.name||'';S.marks=o.marks||{};S.trials=o.trials||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var MARKS=[['good','Good idea'],['odd','Odd'],['not','Not in ours right now']];
+var LAB={good:'Good idea',odd:'Odd',not:'Not in ours right now'};
+var FIELDS=[['len','How long will we try it?'],['remind','How will we remind each other, kindly?'],['judge','How will we decide if it worked?']];
+var items=Array.prototype.slice.call(document.querySelectorAll('main > details:not(.how)'));
+var ui=[];
+items.forEach(function(d){
+ var n=d.querySelector('.n').textContent,title=d.querySelector('.t').textContent;
+ var tag=el('span','tag');d.querySelector('summary').appendChild(tag);
+ var box=el('div','ctl'),row=el('div','row'),btns={};
+ MARKS.forEach(function(m){
+  var b=el('button','mk',m[1]);b.type='button';
+  b.addEventListener('click',function(){S.marks[n]=(S.marks[n]===m[0])?'':m[0];save();paint()});
+  btns[m[0]]=b;row.appendChild(b)});
+ var tb=el('button','mk','Try this');tb.type='button';
+ tb.addEventListener('click',function(){var t=S.trials[n]||(S.trials[n]={});t.on=!t.on;save();paint()});
+ row.appendChild(tb);box.appendChild(row);
+ var f=el('div','trial'),inputs={};
+ FIELDS.forEach(function(fl){
+  var lb=el('label',null,fl[1]),ta=el('textarea');ta.rows=2;
+  ta.addEventListener('input',function(){var t=S.trials[n]||(S.trials[n]={on:true});t[fl[0]]=ta.value;save();count()});
+  lb.appendChild(ta);f.appendChild(lb);inputs[fl[0]]=ta});
+ box.appendChild(f);d.appendChild(box);
+ ui.push({n:n,title:title,btns:btns,tb:tb,f:f,inputs:inputs,tag:tag});
+});
+function paint(){
+ ui.forEach(function(u){
+  var m=S.marks[u.n]||'',t=S.trials[u.n]||{};
+  MARKS.forEach(function(x){var on=(m===x[0]);u.btns[x[0]].className='mk'+(on?' on':'');u.btns[x[0]].setAttribute('aria-pressed',on)});
+  u.tb.className='mk'+(t.on?' on':'');u.tb.setAttribute('aria-pressed',!!t.on);
+  u.f.style.display=t.on?'block':'none';
+  FIELDS.forEach(function(fl){if(u.inputs[fl[0]].value!==(t[fl[0]]||''))u.inputs[fl[0]].value=t[fl[0]]||''});
+  var parts=[];if(m)parts.push(LAB[m]);if(t.on)parts.push('trial');u.tag.textContent=parts.join(' · ');
+ });
+ count();
+}
+function count(){
+ var c={good:0,odd:0,not:0,trial:0};
+ ui.forEach(function(u){var m=S.marks[u.n];if(m)c[m]++;if((S.trials[u.n]||{}).on)c.trial++});
+ document.getElementById('cnt').textContent=c.good+' good idea · '+c.odd+' odd · '+c.not+' not in ours right now · '+c.trial+' on trial';
+}
+function buildText(){
+ var out=[(S.name?S.name+'’s':'My')+' list'];
+ MARKS.forEach(function(m){
+  var l=ui.filter(function(u){return S.marks[u.n]===m[0]});
+  if(l.length){out.push('');out.push(m[1]+':');l.forEach(function(u){out.push(u.n+'. '+u.title)})}
+ });
+ var tr=ui.filter(function(u){return (S.trials[u.n]||{}).on});
+ if(tr.length){out.push('');out.push('Trials:');
+  tr.forEach(function(u){var t=S.trials[u.n];
+   out.push(u.n+'. '+u.title);
+   out.push('   How long: '+(t.len||'not decided yet'));
+   out.push('   Reminder: '+(t.remind||'not decided yet'));
+   out.push('   How we’ll judge it: '+(t.judge||'not decided yet'))})}
+ if(out.length===1)out.push('','Nothing marked yet.');
+ return out.join('\n');
+}
+function say(s){var e=document.getElementById('stat');e.textContent=s;setTimeout(function(){e.textContent=''},3000)}
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);say(ok?'List copied.':'Couldn’t copy. Select the text and copy it by hand.')}
+document.getElementById('copy').addEventListener('click',function(){
+ var t=buildText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('List copied.')},function(){fallback(t)})}else{fallback(t)}
+});
+document.getElementById('clear').addEventListener('click',function(){
+ if(confirm('Clear all your marks and trial notes on this device?')){S.marks={};S.trials={};save();paint()}
+});
+var nm=document.getElementById('name');nm.value=S.name;
+nm.addEventListener('input',function(){S.name=nm.value;save()});
+var b=document.getElementById('toggle'),all=document.querySelectorAll('details'),open=false;
+b.addEventListener('click',function(){open=!open;all.forEach(function(x){x.open=open});b.textContent=open?'Close all':'Open all'});
+paint();
+})();
 </script>
 </body>
 </html>
