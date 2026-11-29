@@ -47,12 +47,29 @@ details details .t{display:none}
 .trial label{display:block;font-size:.85rem;color:var(--muted);margin-top:.5rem}
 .trial textarea{width:100%;font:inherit;font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
 .tag{font-size:.78rem;color:var(--accent);font-family:system-ui,sans-serif;text-align:right}
+
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin:0 0 1rem;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--ink)}
+.tab{display:none}.tab.on{display:block}
+.n{min-width:2rem}
+.card{border:1px solid var(--line);border-radius:8px;padding:1rem;margin:.5rem 0 1rem}
+.big{font-size:.9rem;color:var(--muted);margin:0}
+.ins{font-size:1.25rem;margin:.4rem 0}
+.card p{margin:.4rem 0}
+.card ul.steps{padding-left:1.4rem}
+textarea.fld{width:100%;font:inherit;font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical;margin:.25rem 0 .75rem}
+.lbl{font-size:.9rem;color:var(--muted);display:block}
+.tm{font-size:1.6rem;font-variant-numeric:tabular-nums;margin:.3rem 0}
+.chk p{margin:.3rem 0 .8rem}
 </style>
 </head>
 <body>
 <main>
 <h1>Relationship principles</h1>
-<p class="sub">25 principles. Tap one for the key idea, then “Read more” for the detail.</p>
+<p class="sub">Tap a line to open it. Your marks and notes stay on your own phone.</p>
+<nav class="tabs" aria-label="Sections"><button type="button" data-tab="principles" aria-selected="true">Principles</button><button type="button" data-tab="more" aria-selected="false">Fundamentals and strategies</button><button type="button" data-tab="practices" aria-selected="false">Practices</button><button type="button" data-tab="keep" aria-selected="false">Keeping it going</button></nav>
+<section class="tab on" id="t-principles">
 <div class="bar"><button id="toggle" type="button">Open all</button><input id="name" type="text" placeholder="Your name" aria-label="Your name"><button id="copy" type="button">Copy my list</button><button id="clear" type="button">Clear my marks</button></div>
 <p class="leg">“Not in ours right now” means we don’t currently do or have this in our relationship.</p>
 <p class="cnt" id="cnt"></p><p class="stat" id="stat" role="status"></p>
@@ -65,112 +82,260 @@ details details .t{display:none}
 
 <h2>Core principles</h2>
 
-<details><summary><span class="n">1</span><span class="t">Shared responsibility (50:50)</span></summary>
+<details class="item"><summary><span class="n">1</span><span class="t">Shared responsibility (50:50)</span></summary>
 <p class="k">Both partners equally own and resolve conflicts.</p>
 <details><summary></summary><p class="more">When something goes wrong, each person carries half of the cause and half of the repair. This holds between adults who are equals. It doesn’t hold between a parent and child, or a teacher and student: the one with more power or awareness carries more. Anyone who claims to be the more evolved one in the room has just signed up for more than half.</p></details></details>
 
-<details><summary><span class="n">2</span><span class="t">Resolution means full reality accepted</span></summary>
+<details class="item"><summary><span class="n">2</span><span class="t">Resolution means full reality accepted</span></summary>
 <p class="k">Conflict isn’t over until both realities are folded into a bigger picture.</p>
 <details><summary></summary><p class="more">A row isn’t finished while either of you feels your version got brushed aside. It’s finished when you can both see that each of you held a partial picture, and that the two pieces locked together to make the argument. Skip this and issues stack up, so the next argument carries the weight of the last three.</p></details></details>
 
-<details><summary><span class="n">3</span><span class="t">Change yourself, not your partner</span></summary>
+<details class="item"><summary><span class="n">3</span><span class="t">Change yourself, not your partner</span></summary>
 <p class="k">Trying to change each other kills intimacy.</p>
 <details><summary></summary><p class="more">You can only change yourself. Anyone with a therapy background is especially tempted to think they can see exactly what the other person needs to fix. Faults are easier to spot in someone else, but pointing them out makes them harder to deal with. People find their own faster when nobody is leaning on them.</p></details></details>
 
-<details><summary><span class="n">4</span><span class="t">Criticism is self-projection</span></summary>
+<details class="item"><summary><span class="n">4</span><span class="t">Criticism is self-projection</span></summary>
 <p class="k">What annoys you in them is unresolved in you.</p>
 <details><summary></summary><p class="more">What you criticise in someone else is something you haven’t fully accepted in yourself. The reverse is true of admiration. The word “fully” matters. Owning a trait doesn’t mean agreeing with it in theory. It means catching it in yourself while it’s happening.</p></details></details>
 
-<details><summary><span class="n">5</span><span class="t">Agree on tools before a crisis</span></summary>
+<details class="item"><summary><span class="n">5</span><span class="t">Agree on tools before a crisis</span></summary>
 <p class="k">Choose conflict-resolution methods before they’re needed.</p>
 <details><summary></summary><p class="more">Pick your methods for hard times while things are calm. Don’t push a tool on a partner who doesn’t want it, however much you like it. It just becomes another thing to fight about. The tools worked for them because both wanted them, well before things got bad.</p></details></details>
 
-<details><summary><span class="n">6</span><span class="t">Heal old wounds together</span></summary>
+<details class="item"><summary><span class="n">6</span><span class="t">Heal old wounds together</span></summary>
 <p class="k">Deep love requires confronting past relationship hurts.</p>
 <details><summary></summary><p class="more">A new relationship only goes as far as you’re willing to go back over what went unresolved in the old ones. When a relationship ended, each of you closed your heart around that issue. Reopening it is frightening (“I never want to be hurt like that again”). It’s also what heals and bonds you.</p></details></details>
 
-<details><summary><span class="n">7</span><span class="t">Sex reflects intimacy</span></summary>
+<details class="item"><summary><span class="n">7</span><span class="t">Sex reflects intimacy</span></summary>
 <p class="k">Fix closeness first, not technique.</p>
 <details><summary></summary><p class="more">Trouble in bed is usually a symptom of lost closeness, not the cause. The more honest and close the two of you are, the better the sex tends to be. So work on the closeness and let the rest follow.</p></details></details>
 
-<details><summary><span class="n">8</span><span class="t">Protect time alone together</span></summary>
+<details class="item"><summary><span class="n">8</span><span class="t">Protect time alone together</span></summary>
 <p class="k">Busy life means intimacy fades unless that time is defended.</p>
 <details><summary></summary><p class="more">A relationship can tick over for years under pressure, but it wears down. After a long gap, expect the first few days together to go on arguing and shedding stress. The good part starts around day three. This was their strongest advice to busy friends.</p></details></details>
 
-<details><summary><span class="n">9</span><span class="t">Growth must be mutual</span></summary>
+<details class="item"><summary><span class="n">9</span><span class="t">Growth must be mutual</span></summary>
 <p class="k">One partner’s growth demands matching growth in the other.</p>
 <details><summary></summary><p class="more">When one of you makes a real change, the other has to change in step to keep the relationship working. It’s a dance. If one person stops doing the old steps, the other has to learn new ones. That keeps you both moving.</p></details></details>
 
 <h2>Relating principles</h2>
 
-<details><summary><span class="n">10</span><span class="t">Root causes come before the fight</span></summary>
+<details class="item"><summary><span class="n">10</span><span class="t">Root causes come before the fight</span></summary>
 <p class="k">Unresolved old issues fuel today’s arguments.</p>
 <details><summary></summary><p class="more">If you keep failing to settle an argument, the real break probably happened earlier and went unnoticed. Later disagreements just carry it forward. At least one of you has to stop arguing about the current thing and ask what might have gone wrong before.</p></details></details>
 
-<details><summary><span class="n">11</span><span class="t">Express negative feelings honestly</span></summary>
+<details class="item"><summary><span class="n">11</span><span class="t">Express negative feelings honestly</span></summary>
 <p class="k">Bottling up feelings kills connection more than sharing does.</p>
 <details><summary></summary><p class="more">Each of you needs to be able to say, plainly, what you feel and think against the other. People worry it will hurt. Holding back closes you off, and that does more damage than the saying. They used structured processes at the start to make it safe. Later they could do it on the spot, almost anywhere.</p></details></details>
 
-<details><summary><span class="n">12</span><span class="t">Don’t analyse your partner</span></summary>
+<details class="item"><summary><span class="n">12</span><span class="t">Don’t analyse your partner</span></summary>
 <p class="k">Analysing your partner dodges facing your own issues.</p>
 <details><summary></summary><p class="more">Explaining your partner’s behaviour from their history is a refined way of avoiding your own half of the argument. It fails whether you’re right or wrong. If you’re right it’s worse, because they’ll reject it for having arrived in the middle of a fight, and that delays their own realisation.</p></details></details>
 
-<details><summary><span class="n">13</span><span class="t">Polarisation isn’t identity</span></summary>
+<details class="item"><summary><span class="n">13</span><span class="t">Polarisation isn’t identity</span></summary>
 <p class="k">Couples exaggerate differences. It’s normal, but it isn’t the truth about either person.</p>
 <details><summary></summary><p class="more">Couples drift into opposite roles: the generous one and the mean one, the tidy one and the messy one, the pusher and the resister. Each of you can be either, depending on the context. The pairing is fine so long as you both know it’s a pattern and not a verdict on who the other person is.</p></details></details>
 
-<details><summary><span class="n">14</span><span class="t">Strong commitments carry you through</span></summary>
+<details class="item"><summary><span class="n">14</span><span class="t">Strong commitments carry you through</span></summary>
 <p class="k">Deep vows (e.g. “face it before leaving”) get you through crises.</p>
 <details><summary></summary><p class="more">How well you get through hard times depends on what you’ve each committed to. Theirs was to face whatever came up before even considering leaving. That took leaving off the table as a way of dodging. They also committed to monogamy and to sharing money.</p></details></details>
 
-<details><summary><span class="n">15</span><span class="t">Balance together and apart</span></summary>
+<details class="item"><summary><span class="n">15</span><span class="t">Balance together and apart</span></summary>
 <p class="k">Each of you needs solo time and shared time. Keep reviewing the balance.</p>
 <details><summary></summary><p class="more">Having your own time and your own pursuits means you each have something new to bring home. Shared activity matters too. Check the balance from time to time and renegotiate it. Otherwise one of you turns cranky for no reason except missing time alone.</p></details></details>
 
-<details><summary><span class="n">16</span><span class="t">No secrets</span></summary>
+<details class="item"><summary><span class="n">16</span><span class="t">No secrets</span></summary>
 <p class="k">Secrets erode intimacy. Total openness is essential.</p>
 <details><summary></summary><p class="more">Anything withheld cuts the contact between you. That includes finding someone else attractive. If you don’t own an attraction, part of your own sexuality shuts down. They now tell each other whenever it happens, and found it easier to live with once it was out in the open.</p></details></details>
 
-<details><summary><span class="n">17</span><span class="t">Share outside confidences with each other</span></summary>
+<details class="item"><summary><span class="n">17</span><span class="t">Share outside confidences with each other</span></summary>
 <p class="k">One partner’s secret is both partners’ secret, or it isn’t told at all.</p>
 <details><summary></summary><p class="more">If a friend asks you to keep something in confidence, tell them up front that you’ll pass it on to your partner. If they’d rather you didn’t, they shouldn’t tell you. It’s the no-secrets rule applied to other people’s secrets, which can affect the two of you as well as the person disclosing.</p></details></details>
 
-<details><summary><span class="n">18</span><span class="t">Ask, don’t assume, what they need</span></summary>
+<details class="item"><summary><span class="n">18</span><span class="t">Ask, don’t assume, what they need</span></summary>
 <p class="k">Don’t treat them as you’d want to be treated. Ask how they want it.</p>
 <details><summary></summary><p class="more">Most people treat others the way they’d like to be treated, and it’s often wrong. In their example, one partner wants someone close when ill. The other would rather be ill alone and finds company an extra burden. So ask.</p></details></details>
 
 <h2>Other principles</h2>
 
-<details><summary><span class="n">19</span><span class="t">Four dimensions of compatibility</span></summary>
+<details class="item"><summary><span class="n">19</span><span class="t">Four dimensions of compatibility</span></summary>
 <p class="k">Intellectual, emotional, physical and spiritual alignment all matter.</p>
 <details><summary></summary><p class="more">You don’t have to be equal on any of them. You do need enough common ground to follow each other on all four. A gap in any one keeps producing friction.</p></details></details>
 
-<details><summary><span class="n">20</span><span class="t">Parenting issues are the hardest</span></summary>
+<details class="item"><summary><span class="n">20</span><span class="t">Parenting issues are the hardest</span></summary>
 <p class="k">Especially with step-children. Expect tangled loyalties.</p>
 <details><summary></summary><p class="more">Children were the hardest area for them, and step-parenting made it harder. It’s where your own priorities collide most painfully: back my partner, or protect my child? Other parents outside the relationship add to it, and a step-parent has no primary bond with the child to fall back on. Their answer was hours of talking.</p></details></details>
 
-<details><summary><span class="n">21</span><span class="t">Encourage each other’s realness</span></summary>
+<details class="item"><summary><span class="n">21</span><span class="t">Encourage each other’s realness</span></summary>
 <p class="k">Dare and invite each other to be authentic.</p>
 <details><summary></summary><p class="more">Your partner is best placed to tell you when you’re being yourself and when you aren’t. Mark the clear cases of each. Don’t try to grade the mixed ones. Dare each other to be more yourselves in more places, and less what other people expect.</p></details></details>
 
-<details><summary><span class="n">22</span><span class="t">Acknowledge the good often</span></summary>
+<details class="item"><summary><span class="n">22</span><span class="t">Acknowledge the good often</span></summary>
 <p class="k">Praise grows the good you see in each other.</p>
 <details><summary></summary><p class="more">Say what’s good, beautiful or impressive in each other, as often as you can. It’s separate from honesty about the hard stuff. Over time it pulls each of you toward the best version the other can see. The author’s example: his wife taught him how she likes to be kissed by responding every time he got it right.</p></details></details>
 
-<details><summary><span class="n">23</span><span class="t">Accept the unchangeable</span></summary>
+<details class="item"><summary><span class="n">23</span><span class="t">Accept the unchangeable</span></summary>
 <p class="k">Some traits can’t change. Accommodate them with love.</p>
 <details><summary></summary><p class="more">Some patterns were set in early childhood and reinforced for decades. If they can’t shift, you work around them. The person doing the accommodating is serving their partner, and that may happen to give the partner their best chance of changing. But that isn’t the purpose.</p></details></details>
 
-<details><summary><span class="n">24</span><span class="t">Protect your private space</span></summary>
+<details class="item"><summary><span class="n">24</span><span class="t">Protect your private space</span></summary>
 <p class="k">Some things stay just between the two of you.</p>
 <details><summary></summary><p class="more">They share a lot with friends and family. But some things stay entirely theirs: details of their sex life, and shared opinions that others might find hurtful or hard to take. That private space is part of the intimacy, and they guard it.</p></details></details>
 
-<details><summary><span class="n">25</span><span class="t">The relationship is a spiritual path</span></summary>
+<details class="item"><summary><span class="n">25</span><span class="t">The relationship is a spiritual path</span></summary>
 <p class="k">Deep intimacy becomes a route to the Divine, walked together.</p>
 <details><summary></summary><p class="more">They vowed at marriage to help each other toward God, and later found the relationship itself was the path. Falling in love mixes two things: overlapping unconscious patterns, and a glimpse of the Divine in the other person. The patterns take over until they’re resolved or accommodated. By dealing with everything that got in the way, they now have that contact as a steady part of the relationship, and they use it as the test for what needs addressing.</p></details></details>
 
-<p class="src">Summarised in my own words from Jake and Eva’s relationship principles. The numbering follows the original.</p>
+</section>
+
+<section class="tab" id="t-more">
+<h2>Fundamentals: what held them together in the worst times</h2><div id="list-f"></div>
+<h2>Strategies: what they did day to day</h2><div id="list-s"></div>
+</section>
+
+<section class="tab" id="t-practices">
+<h2>Relating dyad</h2>
+<div class="card"><p class="big" id="dy-who"></p><p class="ins" id="dy-ins"></p><p class="big" id="dy-sub"></p>
+<p class="row"><button id="dy-next" type="button">Next round</button><button id="dy-rs" type="button">Start again</button></p>
+<p class="big">Each of you asks four times. The asker changes every three rounds.</p>
+<details class="how"><summary><span class="t">Ground rules</span></summary><ul class="steps">
+<li>What you like about the other person is entirely positive. “I love how you look after me” works. “I like that you finally took the bins out” is a complaint in disguise.</li>
+<li>What you agree on needs a basis: a conversation you had, or something you both did. Not a guess.</li>
+<li>What you tell them about yourself is about you only. “When I’m stressed I need to be left alone” works. “I’m fed up with the washing up” is about them.</li>
+<li>Say one thing per instruction. If something else turns up, keep it for the next time round.</li>
+<li>The listener doesn’t smile, nod or frown. Say “OK” when you’ve finished. The asker says “Thank you”.</li></ul></details></div>
+
+<h2>Active listening</h2>
+<div class="card"><p>Listen. Then say back what you understood, in your own words, before adding anything of yours. The speaker tells you whether you got it. Repeating their exact phrases sounds like parroting and doesn’t show you understood.</p>
+<ul class="steps"><li>Give your full attention and look at them.</li><li>Don’t interrupt. If you are interrupted, sum up what they’d said and invite them back in.</li><li>Take turns, about two minutes each, so the listener can hold it all in mind.</li></ul>
+<p class="tm" id="tm">2:00</p><p class="row"><button id="tm-go" type="button">Start</button><button id="tm-rs" type="button">Reset</button></p><p class="big" id="tm-msg" role="status"></p></div>
+
+<h2>Immunity to change</h2>
+<div class="card"><p class="big">Allow 20 to 30 minutes, alone. Each step appears only after the last, on purpose: reading ahead changes your answers.</p><div id="itc"></div></div>
+
+<h2>The wise man</h2>
+<div class="card"><p class="big">A guided visualisation. Read each passage aloud, to yourself or to each other, and pause before moving on.</p><p class="ins" id="wm"></p><p class="row"><button id="wm-back" type="button">Back</button><button id="wm-next" type="button">Next</button></p></div>
+</section>
+
+<section class="tab" id="t-keep">
+<h2>Our agreements</h2>
+<div class="card">
+<label class="lbl" for="k-checkin">Daily check-in: when, and what it is</label><textarea class="fld" id="k-checkin" rows="2"></textarea>
+<label class="lbl" for="k-review">Weekly or fortnightly review: when (at least 30 minutes)</label><textarea class="fld" id="k-review" rows="2"></textarea>
+<label class="lbl" for="k-remind">Our agreed words for “I think we’ve slipped back”</label><textarea class="fld" id="k-remind" rows="2"></textarea>
+<p class="big">Agree the words while things are calm. Once one of you has slipped, it’s hard to hear anything new from the other.</p></div>
+<h2>Our checklist</h2>
+<div class="card chk" id="chk"></div>
+<h2>Before a big conversation</h2>
+<div class="card">
+<label class="lbl" for="k-intent">Our intention (one main one, three at most)</label><textarea class="fld" id="k-intent" rows="2"></textarea>
+<label class="lbl" for="k-qself">Questions I’d like to be asked (two to five)</label><textarea class="fld" id="k-qself" rows="3"></textarea>
+<label class="lbl" for="k-qpart">Questions I’d like to ask my partner (two to five)</label><textarea class="fld" id="k-qpart" rows="3"></textarea></div>
+<details class="how"><summary><span class="t">If things have gone badly wrong</span></summary><ol class="steps">
+<li>Treat the 50:50 rule as a working hypothesis. For each problem, work out your own contribution alone, and keep going until you have a plausible account.</li>
+<li>Read the principles. Note the ones that jar or make you want to argue.</li>
+<li>If you’re critical of your partner, pick the three things that bother you most and ask what each says about you.</li>
+<li>Look at where you’re playing the helpless victim. Are you giving your power away? What would you tell a friend in your position?</li>
+<li>If anger, hurt or grief has built up, go somewhere private and let it out first.</li>
+<li>Do the relating dyad for at least 30 minutes, keeping to the rule of not reacting.</li></ol>
+<p class="note">A counsellor, or a friend with some experience, can help here. Blaming and analysing each other is the main trap when you do this alone.</p></details>
+</section>
+
+<p class="src">Summarised in my own words from Jake and Eva Chapman’s relationship principles and exercises. The numbering of the principles follows the original.</p>
 </main>
+<script>
+(function(){
+var K='rp-v1b',S={itc:{step:1},keep:{}};
+try{var r=localStorage.getItem(K);if(r){var o=JSON.parse(r);S.itc=o.itc||S.itc;S.keep=o.keep||{}}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var F=[
+['Finding each other very attractive','Mutual attraction made the hard rows worth working through. It doesn’t help when the problem is itself sexual. It also means looking after how you look for each other.'],
+['Vowing to face your own stuff','The vow: in any argument, face your own part first and decide about staying later. After the same pattern showed up in a third relationship, they reworded it from a promise about staying to a promise not to run.'],
+['Truth over everything','Each wanted to know what was really going on more than to protect an image or a theory. Often that means saying “right now I hate you”, which breaks the story each of you has been telling.'],
+['Remembering the divine in the other','Mid-row, step back and picture the person over there, hurt and angry like you. It can shift the energy enough to make peace possible. Sometimes you need time alone first. Listing what you like about each other and what you agree on helps.'],
+['Knowing who you really are','Early experiences of their deeper selves meant they weren’t wholly caught up in their patterns when things got bad. In a crisis each could find a place that knew they were OK.']];
+var T=[
+['Share all your money','Holding money separately only made sense if you expected to split, so they pooled everything. They did notice one couple where a low earner kept money apart so gifts came from their own pocket.'],
+['Take turns on careers','When two careers collide, take turns. She backed his business for four years. He then backed her search for her Ukrainian family and her book.'],
+['Never use sex as a weapon','Be willing to give your partner pleasure even when you’re not in the mood. The aim isn’t coercion but keeping sexual closeness alive. Take care with this one if either of you has been coerced in the past.'],
+['Keep your own activities and friends','Separate pursuits give you something new to bring home. They talk about three things needing care: each of you, and the relationship.'],
+['Learn from each other, don’t compete','Their strengths run in opposite directions, so each knows what the other needs to learn. They use that to work together rather than put each other down.'],
+['Keep a practice for self-awareness','Each keeps some practice for their own awareness, and they’re often different ones.'],
+['Laugh at your own foibles','Some traits barely change, so laugh at them kindly: “oh look, that silly pattern is back.”'],
+['Be faithful, with clear boundaries','Strict boundaries with other people are what make flirting safe. Jealousy was too damaging to ignore, so they agreed not to hurt each other that way.'],
+['Be loyal, and don’t put them down to others','Eva refused to join the put-down sessions in Jake’s family. When either of them slipped, they regretted it. It’s about taking pride in each other, not hiding real faults from fair criticism.'],
+['Don’t injure each other in fights','After thirty years they know every soft spot, and choose not to use it, even when furious.'],
+['Own up and apologise quickly','Apologise once you can mean it. Stay in contact while you do. Be specific, and expect nothing back.'],
+['Don’t pretend','If you’re hurt or upset, find the kindest way to say so. Pretending damages the relationship more than saying it. Watch for one of you always pretending and the other always pushing, and deal with things sooner.']];
+function mk(n,t,k){var d=el('details','item'),s=el('summary');s.appendChild(el('span','n',n));s.appendChild(el('span','t',t));d.appendChild(s);d.appendChild(el('p','k',k));return d}
+F.forEach(function(x,i){$('list-f').appendChild(mk('F'+(i+1),x[0],x[1]))});
+T.forEach(function(x,i){$('list-s').appendChild(mk('S'+(i+1),x[0],x[1]))});
+
+var tabs=['principles','more','practices','keep'];
+function show(t){if(tabs.indexOf(t)<0)t='principles';
+ tabs.forEach(function(x){$('t-'+x).className='tab'+(x===t?' on':'');document.querySelector('[data-tab="'+x+'"]').setAttribute('aria-selected',x===t)});
+ if(t==='keep')chk()}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){if(location.hash.slice(1)===b.getAttribute('data-tab'))show(b.getAttribute('data-tab'));else location.hash=b.getAttribute('data-tab')})});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));window.scrollTo(0,0)});
+
+var DI=['Tell me something you like about me','Tell me something you think we agree about','Tell me something about yourself you think I should know'],w=0;
+function dy(){var a=(Math.floor(w/3)%2)?'B':'A',b=a==='A'?'B':'A';
+ $('dy-who').textContent='Round '+(w+1)+'. Person '+a+' says:';
+ $('dy-ins').textContent='“'+DI[w%3]+'”';
+ $('dy-sub').textContent='Person '+b+' answers, then says “OK”. Person '+a+' says “Thank you”.'}
+$('dy-next').addEventListener('click',function(){w++;dy()});
+$('dy-rs').addEventListener('click',function(){w=0;dy()});dy();
+
+var tm=null,left=120;
+function ts(){$('tm').textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2)}
+function tstop(){if(tm){clearInterval(tm);tm=null}$('tm-go').textContent='Start'}
+$('tm-go').addEventListener('click',function(){
+ if(tm){tstop();return}
+ $('tm-msg').textContent='';this.textContent='Pause';
+ tm=setInterval(function(){left--;ts();if(left<=0){tstop();left=120;ts();$('tm-msg').textContent='Time. Say back what you heard, then swap.'}},1000)});
+$('tm-rs').addEventListener('click',function(){tstop();left=120;ts();$('tm-msg').textContent=''});
+
+var ITC=[
+['Step 1. Your commitment','Finish the sentence “I am committed to…” with one thing about your own growth that you really hold, not one you think you should. It isn’t fully realised yet, and it isn’t a skill you could just learn. Examples: being honest with myself and my partner; being more open to new ideas.'],
+['Step 2. What gets in the way','What are you doing, or not doing, that stops that commitment being fully realised? Be concrete. List only things that work against it, with no justifications. Examples: I don’t ask anyone for what I want; I take on too much to have time for what matters.'],
+['Step 3. The fear underneath','Take each item and imagine doing the opposite. Notice the most uncomfortable or scary feeling that comes up. If it isn’t scary yet, ask “and what would be the worst thing about that?” Write one fear against each item. Most people feel a bit of a cringe here: looking stupid, being out of control, being humiliated.'],
+['Step 4. The competing commitment','Each fear points to a commitment to stop that thing happening, such as “I’m committed to not looking stupid”. Write yours. If one commitment seems to drive most of your items, write that one clearly.'],
+['Step 5. The big assumption','Turn each competing commitment into a stem. If it has a “not”, take it out: “I assume that if I were out of control, then…”. If it has none, put one in: “I assume that if I didn’t avoid all conflict, then…”. Finish the sentence with what you’d feel and what you picture happening, until it rings true.']];
+function itc(){var b=$('itc');b.textContent='';
+ for(var i=1;i<=S.itc.step;i++){(function(i){
+  var d=ITC[i-1];b.appendChild(el('p','lbl',d[0]));b.appendChild(el('p',null,d[1]));
+  var ta=el('textarea','fld');ta.rows=3;ta.setAttribute('aria-label',d[0]);ta.value=S.itc['a'+i]||'';
+  ta.addEventListener('input',function(){S.itc['a'+i]=ta.value;save()});b.appendChild(ta)})(i)}
+ var bt=el('button',null,S.itc.step<5?'Next step':'Start over');bt.type='button';
+ bt.addEventListener('click',function(){if(S.itc.step<5)S.itc.step++;else if(confirm('Clear your answers and start over?'))S.itc={step:1};save();itc()});
+ if(S.itc.step===5){var n=el('p','big','Read your steps backwards. Your behaviours in step 2 protect you from what the big assumption fears. From inside that assumption they make sense, and often work well. It can’t be undone quickly. The first move is just noticing when the assumption is running. Later you can test it safely, in one small, specific situation.');b.appendChild(n)}
+ b.appendChild(bt)}
+itc();
+
+var WM=['Close your eyes. You’re walking a mountain trail at night under a full moon, and you can see where you’re going. What is the trail like? What else is around you? How do you feel?',
+'Ahead, a small side path climbs to the left towards a cave. A wise man lives there, and he can answer any question. Take the path and notice how the surroundings change as you get closer.',
+'There’s a small fire outside the cave. Add some wood and sit quietly. As it brightens, look at him: his body, his face, his eyes.',
+'Ask him a question that matters to you. Say why it matters and what’s behind it. Watch how he reacts.',
+'Now become the wise man. What is his existence like? How does he feel? What is his life like? Look at the visitor in front of you. How do you feel towards them? What do you say?',
+'Become yourself again. Have you understood him? Did he suggest something you could do? Ask another question if you want, then become him again for anything more he’d say.',
+'It’s nearly time to leave. Thank him and say goodbye, slowly. Walk back down the trail, noticing it carefully so you can find your way to him again.'],wi=0;
+function wm(){$('wm').textContent=WM[wi];$('wm-back').disabled=wi===0;$('wm-next').disabled=wi===WM.length-1}
+$('wm-back').addEventListener('click',function(){if(wi>0){wi--;wm()}});
+$('wm-next').addEventListener('click',function(){if(wi<WM.length-1){wi++;wm()}});wm();
+
+['checkin','review','remind','intent','qself','qpart'].forEach(function(k){var t=$('k-'+k);t.value=S.keep[k]||'';t.addEventListener('input',function(){S.keep[k]=t.value;save()})});
+function chk(){var b=$('chk');b.textContent='';var tr={};
+ try{var r=localStorage.getItem('rp-v1');if(r)tr=JSON.parse(r).trials||{}}catch(e){}
+ var any=false;
+ document.querySelectorAll('details.item').forEach(function(d){var n=d.querySelector('.n').textContent,t=tr[n];
+  if(t&&t.on){any=true;var p=el('p');var s=el('strong',null,n+'. '+d.querySelector('.t').textContent);p.appendChild(s);
+   [['How long',t.len],['Reminder',t.remind],['How we’ll judge it',t.judge]].forEach(function(f){p.appendChild(document.createElement('br'));p.appendChild(document.createTextNode(f[0]+': '+(f[1]||'not decided yet')))});b.appendChild(p)}});
+ if(!any)b.appendChild(el('p','big','Nothing on trial yet. Tap “Try this” on any principle, fundamental or strategy and it will show up here.'))}
+show(location.hash.slice(1));
+})();
+</script>
 <script>
 (function(){
 var KEY='rp-v1',S={name:'',marks:{},trials:{}};
@@ -180,7 +345,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.tex
 var MARKS=[['good','Good idea'],['odd','Odd'],['not','Not in ours right now']];
 var LAB={good:'Good idea',odd:'Odd',not:'Not in ours right now'};
 var FIELDS=[['len','How long will we try it?'],['remind','How will we remind each other, kindly?'],['judge','How will we decide if it worked?']];
-var items=Array.prototype.slice.call(document.querySelectorAll('main > details:not(.how)'));
+var items=Array.prototype.slice.call(document.querySelectorAll('details.item'));
 var ui=[];
 items.forEach(function(d){
  var n=d.querySelector('.n').textContent,title=d.querySelector('.t').textContent;
